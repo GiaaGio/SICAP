@@ -1,0 +1,521 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+body {
+    background: #ffffff;
+    color: #333;
+    overflow-x: hidden;
+}
+
+/* LAYOUT */
+.container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+.sidebar {
+    background: #0B132B;
+    width: 260px;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: width 0.3s ease;
+    overflow: hidden;
+    position: fixed;
+    height: 100vh;
+    padding: 10px;
+}
+
+/* Estado colapsado */
+.sidebar.collapsed {
+    width: 90px;
+}
+
+/* CABECERA */
+.head-sidebar {
+    display: flex;
+    flex-direction: column;
+}
+
+.menu-option {
+    display: flex;
+    justify-content: right;
+    padding-right: 1.5rem;
+    height: 20px;
+}
+
+.logo-section {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+}
+
+.logo {
+    width: 140px;
+    transition: 0.3s;
+}
+
+.sidebar.collapsed .logo {
+    width: 80px;
+}
+
+
+.toggle-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.3s;
+    width: 10px;
+}
+
+.sidebar.collapsed .toggle-btn {
+    transform: rotate(90deg);
+}
+
+
+.toggle-btn img {
+    width: 35px;
+}
+
+/* MENU */
+.menu {
+    display: flex;
+    flex-direction: column;
+    margin-top: 2rem;
+    font-size: 14px;
+}
+
+.menu-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+    gap: 1rem;
+    padding: 0.9rem 1.5rem;
+    color: #fff;
+    text-decoration: none;
+    transition: background 0.3s, padding 0.3s;
+    border-radius: 15px;
+}
+
+.menu-item:hover,
+.menu-item.active {
+    background: #000000;
+    border-radius: 15px;
+}
+
+.menu-item img {
+    width: 20px;
+    transition: transform 0.3s;
+}
+
+.menu-item:hover img {
+    transform: scale(1.1);
+}
+
+/* Texto del menú */
+.menu-item span {
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+/* Ocultar texto cuando colapsa */
+.sidebar.collapsed .menu-item span {
+    opacity: 0;
+    transform: translateX(-10px);
+    pointer-events: none;
+}
+
+/* USUARIO */
+.user-section {
+    padding: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: flex-direction 0.3s ease, gap 0.3s ease, padding 0.3s ease;
+}
+
+.user-img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.user {
+    display: flex;
+    flex-direction: row;
+}
+
+.user-info {
+    margin-left: 10px;
+    align-self: center;
+    transition: all 0.3s ease;
+}
+
+.user-info h4 {
+    font-size: 14px;
+}
+
+.user-info p {
+    font-size: 12px;
+    color: #aaa;
+}
+
+.logout-btn img {
+    width: 20px;
+}
+
+.logout-btn img:hover {
+    transform: scale(1.1);
+}
+
+.user-img,
+.logout-btn img {
+    transition: all 0.3s ease;
+}
+
+
+/* Ocultar info de usuario al colapsar */
+.sidebar.collapsed .user-info {
+    opacity: 0;
+    transform: translateX(-10px);
+    pointer-events: none;
+    transition: all 0.3s ease;
+}
+
+/* Ocultar info de usuario al colapsar */
+.sidebar.collapsed .user {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Centrar avatar y logout cuando colapsa */
+.sidebar.collapsed .user-section {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    /* antes 10px */
+    padding: 0.5rem 0;
+    /* reduce el padding vertical */
+}
+
+.sidebar.collapsed .logout-btn {
+    order: 3;
+}
+
+.sidebar.collapsed .user-img {
+    margin: 0 auto;
+}
+
+.sidebar.collapsed .logout-btn img {
+    width: 22px;
+    /* ligeramente más grande para compensar el tamaño */
+}
+
+.sidebar.collapsed .logout-btn {
+    order: 3;
+}
+
+
+/* MAIN */
+.main {
+    flex: 1;
+    margin-left: 270px;
+    padding: 2rem;
+    transition: margin-left 0.3s;
+}
+
+.sidebar.collapsed~.main {
+    margin-left: 80px;
+}
+
+/* HEADER: colocar contenido a los lados */
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 3rem;
+}
+
+/* Ajuste del bloque izquierdo (título) */
+.header-left h2 {
+    margin-bottom: 4px;
+    font-size: 18px;
+    color: #0B132B;
+}
+
+.header-left p {
+    margin: 0;
+    font-size: 13px;
+    color: #666;
+}
+
+/* BLOQUE DERECHO: info de usuario */
+.header-right {
+    display: flex;
+    align-items: center;
+    position: relative;
+}
+
+/* fila con avatar + nombre + boton */
+.user-header {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    background: transparent;
+}
+
+/* avatar */
+.header-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    transition: transform 0.25s ease;
+}
+
+.header-avatar:hover {
+    transform: translateY(-2px);
+}
+
+/* nombre y rol */
+.header-user-info {
+    display: flex;
+    flex-direction: column;
+    text-align: right;
+}
+
+.header-user-name {
+    font-weight: 600;
+    font-size: 14px;
+    color: #0B132B;
+}
+
+.header-user-role {
+    font-size: 12px;
+    color: #666;
+}
+
+/* boton de tres puntos */
+.header-menu-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 6px;
+    border-radius: 8px;
+    transition: background 0.15s, transform 0.2s;
+}
+
+.header-menu-btn img {
+    width: 13px;
+}
+
+.header-menu-btn:hover {
+    transform: scale(1.05);
+}
+
+/* DROPDOWN pequeño */
+.header-user-dropdown {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+    padding: 8px;
+    min-width: 160px;
+    display: none;
+    z-index: 80;
+}
+
+.header-user-dropdown a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #333;
+    text-decoration: none;
+    padding: 8px;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.header-user-dropdown a img {
+    width: 18px;
+    opacity: 0.9;
+}
+
+.header-user-dropdown a:hover {
+    background: #f3f3f3;
+}
+
+/* Mostrar dropdown cuando tenga clase open */
+.header-user-dropdown.show {
+    display: block;
+}
+
+/* ===== MODAL LOGOUT ===== */
+.logout-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(2px);
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+.logout-modal-content {
+    width: 380px;
+    background: white;
+    padding: 35px 30px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+    animation: fadeIn .2s ease-out;
+}
+
+.logout-icon {
+    width: 60px;
+    height: 60px;
+    margin: 0 auto 15px;
+    border-radius: 50%;
+    background: #ff4d4d31;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.logout-icon span {
+    font-size: 35px;
+    color: #ff3b3b;
+    font-weight: bold;
+}
+
+.logout-buttons {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 25px;
+}
+
+.btn {
+    background: #0b0b2d;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #1a1a40;
+}
+
+.btn.cancelar {
+    background: transparent;
+    /* sin fondo */
+    border: 1px solid #1b1b3a;
+    /* color del borde (puedes ajustar) */
+    color: #1b1b3a;
+    /* color del texto igual al borde */
+    padding: 8px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.btn.confirmar {
+    border: 1px solid #1b1b3a;
+    /* color del borde (puedes ajustar) */
+}
+
+/* Responsive: en pantallas pequeñas la info se contrae */
+@media (max-width: 900px) {
+    .header-left h2 {
+        font-size: 16px;
+    }
+
+    .header-user-info {
+        display: none;
+    }
+
+    /* solo avatar en móviles */
+}
+
+/* extras */
+button,
+a,
+img,
+.menu-item,
+.card,
+.box {
+    transition: all 0.3s ease-in-out;
+}
+
+
+/* ===== TOAST DE BIENVENIDA ===== */
+.toast-bienvenida {
+    position: fixed;
+    top: -80px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #ffffff;
+    padding: 12px 20px;
+    border-radius: 40px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    font-size: 15px;
+    font-weight: 500;
+    color: #333;
+    opacity: 0;
+    transition: all .5s ease;
+    z-index: 99999;
+}
+
+.toast-bienvenida.show {
+    top: 20px;
+    opacity: 1;
+}
+
+.toast-icon {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.toast-icon img {
+    width: 22px;
+    height: 22px;
+    align-self: center;
+}
+
+@media print {
+
+    /* Ocultar todos los elementos con no-print */
+    .no-print {
+        display: none !important;
+    }
+
+    .header-left {
+        position: relative !important;
+        right: 290px !important;
+    }
+
+}

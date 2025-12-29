@@ -1,0 +1,30 @@
+Options All -Indexes
+
+RewriteEngine On
+Options -Indexes
+
+<Files "view.php">
+    Header always unset X-Frame-Options
+    Header always set X-Frame-Options "SAMEORIGIN"
+</Files>
+
+
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-XSS-Protection "1; mode=block"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+
+<FilesMatch "\.(env|sql|log|ini|json|md|lock)$">
+    Require all denied
+</FilesMatch>
+
+
+RewriteCond %{REQUEST_URI} !^/public
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ public/$1 [L]
+
+
+RewriteRule \.(css|js|png|jpg|jpeg|gif|svg|ico)$ - [L]

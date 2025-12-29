@@ -1,0 +1,82 @@
+Options All -Indexes
+
+RewriteEngine On
+Options -Indexes
+
+
+# Headers generales de seguridad
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-XSS-Protection "1; mode=block"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+</IfModule>
+
+<Files "generar_certificado_preview.php">
+    Header always unset X-Frame-Options
+    Header always set X-Frame-Options "SAMEORIGIN"
+</Files>
+
+# Permitir iframes para PDFs locales
+<FilesMatch "\.pdf$">
+    Header always unset X-Frame-Options
+    Header always set X-Frame-Options "SAMEORIGIN"
+</FilesMatch>
+
+
+# Bloquear acceso a archivos sensibles
+RewriteRule ^(\.htaccess|\.htpasswd|\.git|\.env|composer\.json|composer\.lock|package\.json|package-lock\.json|yarn\.lock|README\.md|CHANGELOG\.md|LICENSE|\.gitignore|\.gitattributes)$ - [F,L]
+
+# Bloquear acceso a directorios del sistema
+RewriteRule ^(core/controller/|core/app/model/|core/app/action/|storage/logs/|database\.sql)$ - [F,L]
+
+# Bloquear acceso a archivos de configuración
+RewriteRule ^(sftp-config\.json|\.vscode|\.idea|\.DS_Store|Thumbs\.db)$ - [F,L]
+
+
+# Bloquear acceso a archivos de log
+<Files "*.log">
+    Require all denied
+</Files>
+
+# Bloquear acceso a archivos de base de datos
+<Files "*.sql">
+    Require all denied
+</Files>
+
+
+#############################################
+# 5. REGLAS GENERALES DE LA APLICACIÓN
+#############################################
+
+# 1. EXCLUSIÓN: Permitir que el script de previsualización se ejecute directamente
+#    La flag [L] (Last) detiene el procesamiento inmediatamente.
+RewriteRule ^generar_certificado_preview\.php$ - [L]
+
+
+# 2. EXCLUSIÓN: Evitar que los PDFs pasen por index.php (ya lo tenías, pero mejor consolidar)
+RewriteRule ^uploads/certificados/.*\.pdf$ - [L]
+
+
+# 3. Cargar vista principal (Routing General)
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^$ index.php?view=index [L,QSA]
+
+# 4. Cargar resto de vistas (El interceptor del 404)
+#    Se ejecuta solo si la solicitud no mapea a un archivo real (!-f).
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^(.*)$ index.php?view=$1 [L,QSA]
+
+
+DirectoryIndex index-view.php
+
+
+#############################################
+# 6. CONFIGURACIÓN MOD_SECURITY
+#############################################
+<IfModule mod_security.c>
+    SecRuleEngine On
+    SecRequestBodyAccess On
+    SecRule REQUEST_HEADERS:Content-Type "text/xml" \
+        "id:'200000',phase:1,t:none,t:lowercase,pass,nolog,ctl:requestBodyProcessor=XML"
+</IfModule>

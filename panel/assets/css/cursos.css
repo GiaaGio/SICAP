@@ -1,0 +1,877 @@
+.capacitaciones-section {
+     animation: fadeSlideIn 0.45s ease-out;
+}
+
+@keyframes fadeSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+        filter: blur(3px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+}
+
+.capacitaciones-section h1 {
+    font-size: 24px;
+    color: #0B132B;
+    margin-bottom: 4px;
+}
+
+.subtitle {
+    color: #666;
+    margin-bottom: 2rem;
+    font-size: 17px;
+}
+
+/* FORMULARIO */
+.form-capacitacion {
+    margin-bottom: 90px;
+}
+
+
+.form-capacitacion h3 {
+    font-size: 17px;
+    font-weight: 700;
+    color: #111;
+    margin-bottom: 1rem;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    font-size: 15px;
+    color: #444;
+    margin-bottom: 6px;
+    font-weight: 500;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.form-group input:hover,
+.form-group select:hover,
+.form-group textarea:hover {
+    box-shadow: 0 0 8px rgba(11, 19, 43, 0.1);
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: #0B132B;
+    box-shadow: 0 0 6px rgba(11, 19, 43, 0.25);
+}
+
+.form-group.full {
+    grid-column: span 2;
+}
+
+/* ======= SELECT ======= */
+.form-group select {
+    appearance: none;
+    background-color: #fff;
+    background-image: url("data:image/svg+xml;utf8,<svg fill='%230B132B' height='14' viewBox='0 0 24 24' width='14' xmlns='http://www.w3.org/2000/svg'><path d='M7 10l5 5 5-5z'/></svg>");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    background-size: 14px;
+    padding-right: 40px;
+    cursor: pointer;
+}
+
+.form-group select:hover {
+    box-shadow: 0 0 8px rgba(11, 19, 43, 0.15);
+}
+
+.form-group select:focus {
+    border-color: #0B132B;
+    box-shadow: 0 0 8px rgba(11, 19, 43, 0.25);
+}
+
+/* ===== RADIOS ===== */
+.radio-group {
+    margin-top: 10px;
+}
+
+.radio-options {
+    display: flex;
+    align-items: center;
+    gap: 50px;
+    margin-top: 6px;
+}
+
+.radio-options label {
+    display: flex;
+    align-items: center;
+    font-size: 15px;
+    color: #444;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.radio-options input[type="radio"] {
+    accent-color: #0B132B;
+    /* color del radio activo */
+    margin-right: 8px;
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+}
+
+.radio-options label:hover {
+    color: #0B132B;
+}
+
+/* ======= INPUT FILE ======= */
+input[type="file"] {
+    font-size: 14px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    padding: 5px;
+    background-color: #fff;
+    cursor: pointer;
+    transition: 0.3s;
+    color: #444;
+}
+
+/* Oculta el texto por defecto del file input */
+input[type="file"]::file-selector-button {
+    background: #0B132B;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 6px 10px;
+    margin-right: 10px;
+    cursor: pointer;
+    font-family: "Poppins", sans-serif;
+    font-size: 13px;
+    transition: 0.3s;
+}
+
+input[type="file"]::file-selector-button:hover {
+    background-color: #BF9B30;
+}
+
+/* Botones */
+.form-actions {
+    display: flex;
+    gap: 1rem;
+}
+
+.btn {
+    background: #0b0b2d;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #1a1a40;
+}
+
+.btn.registrar {
+    background-color: #0B132B;
+    color: #fff;
+}
+
+.btn.actualizar {
+    background-color: #fff;
+    color: #0B132B;
+    border: 1px solid #0B132B;
+}
+
+.btn.registrar:hover {
+    background-color: #BF9B30;
+}
+
+.btn.actualizar:hover {
+    background-color: #0B132B;
+    color: #fff;
+}
+
+/* ======= BUSCADOR ======= */
+.buscador {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    margin: 2rem 0 1.5rem;
+}
+
+.buscador .search-box {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.buscador input {
+    padding: 9px 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    width: 220px;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.buscador input:focus {
+    border-color: #0B132B;
+    box-shadow: 0 0 5px rgba(11, 19, 43, 0.25);
+}
+
+.buscador button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 18px;
+    color: #555;
+    transition: color 0.3s;
+}
+
+.buscador button:hover {
+    color: #0B132B;
+}
+
+/* Enlace debajo del buscador */
+.buscador .reset {
+    font-size: 13px;
+    color: #666;
+    text-decoration: none;
+    margin-top: 8px;
+    transition: color 0.3s;
+    margin-left: 5px;
+}
+
+.buscador .reset:hover {
+    color: #0B132B;
+}
+
+/* ======= TABLA CAPACITACIONES ======= */
+.tabla-container {
+    margin-top: 1rem;
+    overflow: hidden;
+}
+
+.tabla-capacitaciones {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.tabla-capacitaciones thead {
+    color: black;
+    font-weight: 100;
+}
+
+.tabla-capacitaciones th,
+.tabla-capacitaciones td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+}
+
+.tabla-capacitaciones tbody tr:hover {
+    background-color: #f5f5f5;
+}
+
+/* Etiquetas de modalidad (Presencial / Virtual) */
+.badge {
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #fff;
+}
+
+.badge.presencial {
+    background-color: #833c3c3f;
+    color: #7c1c1c;
+}
+
+.badge.virtual {
+    background-color: #73829449;
+    color: #565e68;
+}
+
+.badge.vigente {
+    background-color: #C1E0D3;
+    color: #26832e;
+}
+
+.badge.finalizado {
+    background-color: #fac2c0;
+    color: #b71c1c;
+}
+
+/* ACCIONES */
+.acciones button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 15px;
+    margin: 0 5px;
+    transition: 0.3s;
+}
+
+.acciones .edit {
+    color: #0B132B;
+}
+
+.acciones .edit:hover {
+    color: #BF9B30;
+    transform: scale(1.1);
+}
+
+.acciones .delete {
+    color: #b71c1c;
+}
+
+.acciones .delete:hover {
+    color: #e53935;
+    transform: scale(1.1);
+}
+
+/* PAGINACIÓN */
+.paginacion {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    margin-top: 1rem;
+}
+
+.paginacion a {
+    text-decoration: none;
+    color: #0B132B;
+    transition: 0.3s;
+    font-size: 13px;
+}
+
+.paginacion span {
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.paginacion a:hover {
+    color: #BF9B30;
+}
+
+
+.cards-capacitaciones {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+.card-capacitacion {
+
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+}
+
+.card-evento {
+    display: flex;
+    flex-direction: column;
+}
+
+.card-capacitacion:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+}
+
+/* Header de la card */
+.card-header {
+    position: relative;
+}
+
+.card-header img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.card-header .badge.vigente {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    font-size: 13px;
+    padding: 4px 10px;
+}
+
+.card-header .badge.finalizado {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    font-size: 13px;
+    padding: 4px 10px;
+}
+
+/* Body */
+.card-body {
+    padding: 1rem;
+    flex-grow: 1;
+}
+
+.card-body .fecha {
+    color: #777;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.card-body h3 {
+    font-size: 15px;
+    color: #0B132B;
+    margin-bottom: 10px;
+}
+
+.card-body .badge.presencial {
+    font-size: 13px;
+    border-radius: 16px;
+}
+
+/* Footer */
+.card-footer {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+    padding: 0.8rem 1rem 1rem;
+    margin-top: auto;
+}
+
+.card-footer button {
+    background: none;
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+    color: #333;
+}
+
+.card-footer button:hover {
+    transform: scale(1.2);
+}
+
+.card-footer .fa-eye {
+    color: #0B132B;
+}
+
+.card-footer .fa-pen {
+    color: #BF9B30;
+}
+
+.card-footer .fa-trash {
+    color: #b71c1c;
+}
+
+
+/* ===== TOAST ===== */
+.toast {
+    position: absolute;
+    width: 300px;
+    bottom: 20px;
+    background: #ffffff;
+    color: #000000;
+    padding: 14px 26px;
+    border-radius: 8px;
+    font-size: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    opacity: 0;
+    transform: translateX(-120%);
+    pointer-events: none;
+    transition: transform 0.5s ease, opacity 0.5s ease;
+    z-index: 9999;
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+
+/* ===== MODAL GENERAL ===== */
+.modal {
+    display: none;
+    justify-content: center;
+    align-items: center;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.65);
+    z-index: 1000;
+}
+
+.modal-content {
+    background: #fff;
+    border-radius: 16px;
+    padding: 30px;
+    position: relative;
+    max-height: 90vh;
+    overflow-y: auto;
+    animation: fadeIn 0.25s ease-out;
+    /* 🔹 Nuevo: aumenta el ancho máximo */
+    max-width: 900px;
+    /* antes era automático o más pequeño */
+    width: 90%;
+    /* para que no ocupe todo el ancho en pantallas chicas */
+}
+
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.close-modal:hover {
+    color: #BF9B30;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1rem;
+}
+
+.form-group.full {
+    grid-column: span 2;
+}
+
+.modal-submit {
+    display: block;
+    margin: 20px auto 0;
+    padding: 10px 30px;
+}
+
+.form-capacitacion {
+    margin-bottom: 10px;
+}
+
+#descripcion {
+    width: 100%;
+    height: 40px;
+    /* altura fija */
+    resize: none;
+}
+
+#editar_descripcion {
+    width: 100%;
+    height: 40px;
+    /* altura fija */
+    resize: none;
+}
+
+#descripcion_curso {
+    width: 100%;
+    height: 40px;
+    /* altura fija */
+    resize: none;
+}
+
+/* ===== MODAL VER CAPACITACIÓN ===== */
+.modal-ver {
+    max-width: 900px;
+    width: 95%;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.ver-header h2 {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #000;
+}
+
+.ver-header .tipo {
+    color: #777;
+    font-size: 0.95rem;
+}
+
+.ver-header h3 {
+    font-weight: 700;
+    margin-top: 4px;
+}
+
+.ver-body {
+    display: grid;
+    grid-template-columns: 1fr 280px;
+    gap: 1.5rem;
+    align-items: start;
+}
+
+.ver-info i {
+    color: #BF9B30;
+    margin-right: 8px;
+}
+
+.ver-info p {
+    margin-bottom: 0.5rem;
+    font-size: 0.95rem;
+}
+
+.ver-detalles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 0.8rem;
+    margin: 1rem 0;
+    font-size: 0.9rem;
+}
+
+.ver-descripcion h4 {
+    margin-bottom: 0.3rem;
+    font-weight: 600;
+}
+
+.ver-descripcion p {
+    color: #555;
+    text-align: justify;
+    line-height: 1.5;
+}
+
+.ver-img {
+    width: 100%;
+    height: 100%;
+}
+
+.ver-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-top-left-radius: 15px;
+    border-top-right-radius: 15px;
+    border-bottom-right-radius: 15px;
+}
+
+.confirm-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    justify-content: center;
+    align-items: center;
+}
+
+.confirm-box {
+    background: #fff;
+    color: #000;
+    padding: 25px;
+    border-radius: 12px;
+    width: 300px;
+    text-align: center;
+}
+
+.confirm-actions {
+    margin-top: 15px;
+    display: flex;
+    justify-content: space-around;
+}
+
+.btn.cancelar {
+    background: transparent;
+    /* sin fondo */
+    border: 1px solid #1b1b3a;
+    /* color del borde (puedes ajustar) */
+    color: #1b1b3a;
+    /* color del texto igual al borde */
+    padding: 8px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.btn.confirmar {
+    border: 1px solid #1b1b3a;
+    /* color del borde (puedes ajustar) */
+}
+
+
+/* Variables CSS (Opcional pero útil) */
+:root {
+    --color-primary: #C1E0D3;
+    /* Verde claro para VIGENTE */
+    --color-secondary: #a05252;
+    /* Color de fondo para PRESENCIAL */
+    --color-text: #26832e;
+    --color-light-bg: #f5f5f5;
+    --color-presencial-bg: #833c3c3f;
+    /* Color rosado/marrón claro, base del badge */
+    --color-presencial-text: #7c1c1c;
+}
+
+.card-evento {
+    width: 300px;
+    /* Ancho típico de una card */
+    background-color: white;
+    border-radius: 15px;
+    /* Sombra similar a la de la imagen */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    /* Importante para que la imagen respete el radio superior */
+    font-family: "Poppins", sans-serif;
+    transition: 0.5s;
+}
+
+.card-evento:hover {
+    transform: translateY(-3px);
+    transition: 0.5s;
+    /* Sombra: Un cambio de sombra discreto, sin ser dramático */
+    /* Es solo un poco más fuerte que la base para dar profundidad */
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* --- CABECERA (IMAGEN Y BADGE) --- */
+.card-header {
+    position: relative;
+    /* Para posicionar el badge */
+}
+
+.card-img {
+    width: 100%;
+    height: 180px;
+    /* Altura fija para la imagen */
+    object-fit: cover;
+    /* Asegura que la imagen cubra el área sin distorsionarse */
+    display: block;
+    /* Aplicamos el radio de la tarjeta a la imagen superior */
+    border-top-left-radius: 15px;
+    border-top-right-radius: 15px;
+}
+
+/* --- CUERPO (FECHA Y TÍTULO) --- */
+.card-body {
+    padding: 20px;
+    padding-bottom: 10px;
+}
+
+.card-date {
+    color: #888;
+    font-size: 0.9rem;
+    margin-bottom: 8px;
+}
+
+.card-title {
+    color: var(--color-text);
+    font-size: 1.25rem;
+    font-weight: 600;
+    /* Más grueso que el texto normal */
+    line-height: 1.3;
+    margin: 0;
+}
+
+/* --- PIE DE PÁGINA (BOTÓN E ICONOS) --- */
+.card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 10px;
+}
+
+.card-footer div {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.card-icons {
+    display: flex;
+    gap: 15px;
+    /* Espacio entre los iconos */
+    color: #888;
+    font-size: 1.2rem;
+}
+
+.card-icons i {
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+/* Efecto hover simple */
+.card-icons i:hover {
+    color: var(--color-text);
+}
+
+.contenedor-cursos {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    padding: 20px 0;
+}
+
+.no-cursos {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 40px auto;
+    text-align: center;
+    color: #7a7a7a;
+}
+
+.no-cursos img {
+    width: 80px;
+    opacity: 0.4;
+    margin-bottom: 10px;
+}
+
+.no-cursos .titulo {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.no-cursos .subtitulo {
+    font-size: 14px;
+    margin-top: 4px;
+    color: #9e9e9e;
+}
+
+
+.input-group {
+    display: flex;
+    width: 100%;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.input-group input {
+    flex-grow: 1;
+    border: none;
+    padding: 10px;
+    outline: none;
+}
+
+.input-group select {
+    border: none;
+    border-left: 1px solid #ccc;
+    padding: 10px;
+    cursor: pointer;
+    outline: none;
+}

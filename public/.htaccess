@@ -1,0 +1,14 @@
+RewriteEngine On
+
+# Excluir assets
+RewriteRule ^(assets|public|css|js|img|images|uploads)/ - [L]
+
+# Si existe archivo o carpeta, servirlo normal
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# Capturar SOLO una vista, sin subcarpetas
+RewriteRule ^([^/]+)/?$ index.php?p=$1 [L,QSA]
+
+# Si no coincide ninguna regla, enviar a 404 del servidor
+ErrorDocument 404 /404.php

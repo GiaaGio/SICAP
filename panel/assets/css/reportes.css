@@ -1,0 +1,464 @@
+.reportes-section {
+    animation: fadeSlideIn 0.45s ease-out;
+}
+
+@keyframes fadeSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+        filter: blur(3px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+}
+
+.reportes-section h2 {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.reportes-section .subtitulo {
+    color: #666;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+/* ===== SECCIÓN SELECCIÓN DE REPORTE ===== */
+.seleccion-reporte {
+    margin-bottom: 30px;
+}
+
+.seleccion-reporte h3 {
+    font-size: 16px;
+    font-weight: 600;
+    color: #0B132B;
+    margin-bottom: 10px;
+}
+
+.reporte-controls {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.select-reporte {
+    position: relative;
+    flex: 1;
+    max-width: 420px;
+}
+
+.select-reporte select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 14px;
+    color: #333;
+    appearance: none;
+    background-color: #fff;
+    transition: border 0.3s ease;
+}
+
+.custom-select {
+    font-size: 16px;
+    padding: 5px 15px;
+    /* Más padding para que se vea mejor */
+    border-radius: 8px;
+    /* Bordes redondeados */
+    background-color: #f8f9fa;
+    /* Fondo claro */
+    color: #333;
+    cursor: pointer;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+}
+
+.custom-select option {
+    padding: 10px;
+    background-color: white;
+    color: #333;
+}
+
+.custom-select option:hover {
+    background-color: #e9ecef;
+    color: #000;
+}
+
+
+.select-reporte select:hover {
+    border-color: #BF9B30;
+}
+
+/* Flecha del select */
+.select-reporte::after {
+    content: "\f078";
+    /* fa-chevron-down */
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    font-size: 12px;
+    color: #666;
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+/* Botón generar */
+.btn-generar {
+    background-color: #0B132B;
+    color: #fff;
+    font-weight: 600;
+    padding: 10px 25px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    box-shadow: 0px 3px 6px rgba(0, 0, 0, 0.15);
+    transition: all 0.3s ease;
+}
+
+.btn-generar:hover {
+    background-color: #1E2A55;
+    transform: translateY(-1px);
+}
+
+
+/* ===== FILTROS ===== */
+.filtros {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.filtro-item {
+    position: relative;
+    display: flex;
+    align-items: center;
+    background: #fff;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-size: 14px;
+    color: #333;
+    transition: all 0.3s ease;
+}
+
+.filtro-item:hover {
+    border-color: #BF9B30;
+    box-shadow: 0 0 4px rgba(191, 155, 48, 0.4);
+}
+
+.filtro-item i {
+    font-size: 13px;
+    color: #555;
+    margin-right: 8px;
+}
+
+.filtro-item select {
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 14px;
+    color: #333;
+    appearance: none;
+    cursor: pointer;
+    padding-right: 20px;
+}
+
+.filtro-item select option {
+    color: #333;
+}
+
+/* Ícono de flecha personalizada */
+.filtro-item::after {
+    content: "\f078";
+    /* fa-chevron-down */
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    font-size: 11px;
+    color: #666;
+    position: absolute;
+    right: 10px;
+    pointer-events: none;
+}
+
+.filtro-item select option {
+    padding-left: 10px;
+}
+
+
+/* Tabla */
+.tabla-contenedor {
+    margin-top: 20px;
+}
+
+.tabla-contenedor h3 {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.tabla-reportes {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    background-color: #fff;
+}
+
+.tabla-reportes thead {
+    background-color: #f5f5f5;
+    font-weight: 600;
+}
+
+.tabla-reportes th,
+.tabla-reportes td {
+    padding: 10px 12px;
+    border-bottom: 1px solid #ddd;
+    text-align: left;
+}
+
+.tabla-reportes tbody tr:hover {
+    background-color: #fafafa;
+}
+
+/* Paginación */
+.paginacion {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin-top: 20px;
+    font-size: 13px;
+}
+
+.paginacion a {
+    color: #0B132B;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s;
+}
+
+.paginacion a:hover {
+    color: #BF9B30;
+}
+
+.paginacion span {
+    font-weight: 600;
+}
+
+.acciones-finales {
+    display: flex;
+    gap: 12px;
+    margin-top: 30px;
+    justify-content: flex-end;
+}
+
+/* Estilo para el enlace del botón PDF */
+.btn-pdf-link {
+    text-decoration: none;
+    display: inline-block;
+}
+
+.acciones-finales button {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 24px;
+    font-size: 14px;
+    font-weight: 600;
+    border: 2px solid transparent;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: 'Inter', sans-serif;
+    background: white;
+    color: #333;
+    position: relative;
+    overflow: hidden;
+}
+
+.acciones-finales button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s ease;
+}
+
+.acciones-finales button:hover::before {
+    left: 100%;
+}
+
+/* Botón PDF específico */
+.btn-pdf {
+    border-color: #ff6b6b;
+    color: #ff6b6b;
+    background: linear-gradient(to right, rgba(255, 107, 107, 0.1), rgba(255, 107, 107, 0.05));
+}
+
+.btn-pdf:hover {
+    background: #ff6b6b;
+    color: white;
+    box-shadow: 0 5px 15px rgba(255, 107, 107, 0.4);
+}
+
+/* Botón IMPRIMIR específico */
+.btn-excel {
+    border-color: #4df769;
+    color: #4ac56f;
+    background: linear-gradient(to right, rgba(77, 171, 247, 0.1), rgba(77, 171, 247, 0.05));
+}
+
+.btn-excel:hover {
+    background: #238f2c;
+    color: white;
+    box-shadow: 0 5px 15px rgba(77, 247, 86, 0.4);
+}
+
+/* Estilos para los SVG */
+.acciones-finales button svg {
+    width: 18px;
+    height: 18px;
+    fill: currentColor;
+    transition: transform 0.3s ease;
+}
+
+.acciones-finales button:hover svg {
+    transform: scale(1.1);
+}
+
+/* Estados activos y focus */
+.acciones-finales button:active {
+    transform: scale(0.98);
+}
+
+.acciones-finales button:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(77, 171, 247, 0.2);
+}
+
+/* Para el enlace cuando está enfocado */
+.btn-pdf-link:focus {
+    outline: none;
+}
+
+.btn-pdf-link:focus .btn-pdf {
+    box-shadow: 0 0 0 3px rgba(255, 107, 107, 0.2);
+}
+
+.acciones-finales button.loading {
+    position: relative;
+    color: transparent;
+}
+
+.acciones-finales button.loading::after {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    border: 2px solid white;
+    border-radius: 50%;
+    border-top-color: transparent;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+@media print {
+
+    /* Ocultar todos los elementos con no-print */
+    .no-print {
+        display: none !important;
+    }
+
+    /* Mostrar los elementos imprimibles */
+    .print-only,
+    .print-content,
+    .print-info {
+        display: block !important;
+        width: 100% !important;
+        /* ancho completo */
+        margin: 0 !important;
+        /* sin márgenes */
+        padding: 0 !important;
+        /* sin padding extra */
+        float: none !important;
+        /* evitar floats */
+    }
+
+    /* Asegurar que tablas ocupen todo el ancho */
+    .tabla-contenedor.print-content table {
+        width: 60% !important;
+        border-collapse: collapse !important;
+        position: absolute !important;
+        right: 30px !important;
+    }
+
+    /* Evitar que las tablas se corten */
+    table,
+    tr,
+    td,
+    th {
+        page-break-inside: avoid !important;
+    }
+
+    .header-left.print-only {
+        position: relative !important;
+        right: 290px !important;
+        padding-bottom: 30px !important;
+    }
+
+    /* Ajustar encabezados y info para ancho completo */
+    .header-left.print-only,
+    .print-info {
+        width: 100% !important;
+    }
+
+    /* Opcional: tamaño de fuente más grande para impresión */
+    body {
+        font-size: 12pt !important;
+    }
+}
+
+.no-cursos {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 40px auto;
+    text-align: center;
+    color: #7a7a7a;
+}
+
+.no-cursos img {
+    width: 80px;
+    opacity: 0.4;
+    margin-bottom: 10px;
+}
+
+.no-cursos .titulo {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.no-cursos .subtitulo {
+    font-size: 14px;
+    margin-top: 4px;
+    color: #9e9e9e;
+}
